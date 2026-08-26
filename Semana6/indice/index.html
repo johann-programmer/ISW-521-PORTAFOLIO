@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Mi Portafolio -JOHANN SEQUEIRA RAMIREZ </title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--navy: #1b2a4a;
+			--blue: #2e5090;
+			--accent: #4a7ed4;
+			--pale: #eef3fb;
+			--gold: #c89a3a;
+			--white: #fafbfd;
+			--gray: #6b7a99;
+			--border: #d4dcf0;
+			--text: #1a1f2e;
+		}
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+		body { background: #f4f6fc; color: var(--text); font-family: 'DM Sans', sans-serif; padding: 2rem 1rem; }
+		.page { max-width: 1200px; margin: auto; overflow: hidden; background: var(--white); border-radius: 4px; box-shadow: 0 8px 48px rgba(27,42,74,.13); animation: appear .6s ease both; }
+		@keyframes appear { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+		header { position: relative; padding: 3rem; color: white; background: linear-gradient(135deg, var(--navy), #243b6e); }
+		.header-container { position: relative; z-index: 1; display: flex; align-items: center; gap: 3rem; }
+		.avatar-wrapper { width: 130px; height: 130px; flex: 0 0 130px; overflow: hidden; border: 3px solid var(--gold); border-radius: 50%; background: var(--pale); }
+		.avatar { width: 100%; height: 100%; display: block; object-fit: cover; }
+		h1 { font: 2.6rem/1.1 'DM Serif Display', serif; }
+		.subtitle { margin-top: .45rem; color: rgba(255,255,255,.7); font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; }
+		.subtitle span { color: var(--gold); font-weight: 500; }
+		.contact-bar { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,.15); }
+		.contact-item { color: rgba(255,255,255,.82); font-size: .82rem; text-decoration: none; }
+		.contact-item:hover { color: var(--gold); }
+		.body { display: grid; grid-template-columns: 280px 1fr; }
+		.sidebar { padding: 2rem 1.6rem; background: var(--pale); border-right: 1px solid var(--border); }
+		.main { padding: 2rem 2.2rem; }
+		.section { margin-bottom: 1.7rem; }
+		.section:last-child { margin-bottom: 0; }
+		.sec-title { margin-bottom: 1rem; padding-bottom: .45rem; border-bottom: 1.5px solid var(--border); color: var(--blue); font: italic .72rem 'DM Serif Display', serif; letter-spacing: .16em; text-transform: uppercase; }
+		.comp-list { list-style: none; }
+		.comp-list li { padding: .3rem 0; border-bottom: 1px dashed var(--border); font-size: .8rem; }
+		.skill-group { margin-bottom: 1.2rem; }
+		.skill-group-label { margin-bottom: .5rem; color: var(--navy); font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+		.tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+		.tag { padding: .22rem .55rem; border: 1px solid var(--border); border-radius: 3px; color: var(--blue); font: .67rem 'JetBrains Mono', monospace; }
+		.tag.accent { color: white; background: var(--blue); border-color: var(--blue); }
+		.lang-item { margin-bottom: .6rem; }
+		.lang-item-name, .edu-title { color: var(--navy); font-size: .85rem; font-weight: 600; }
+		.lang-level, .edu-date { color: var(--gray); font-size: .72rem; }
+		.lang-bar { height: 4px; margin-top: .25rem; background: var(--border); border-radius: 4px; }
+		.lang-bar-fill { height: 100%; border-radius: 4px; background: var(--accent); }
+		.summary-text, .proj-desc { color: #3a4060; font-size: .82rem; line-height: 1.7; }
+		.kw { color: var(--navy); }
+		.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+		.proj-item { display: flex; flex-direction: column; justify-content: space-between; padding: 1.2rem; border: 1px solid var(--border); border-radius: 6px; }
+		.proj-name { margin-bottom: .25rem; color: var(--navy); font-size: .9rem; }
+		.proj-name::before { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 .5rem .15rem 0; border-radius: 50%; background: var(--gold); }
+		.proj-stack { margin-bottom: .5rem; color: var(--accent); font: .66rem 'JetBrains Mono', monospace; }
+		.proj-desc { flex-grow: 1; margin-bottom: 1rem; color: var(--gray); font-size: .77rem; line-height: 1.55; }
+		.proj-link { color: var(--blue); font-size: .75rem; font-weight: 600; text-decoration: none; }
+		.proj-link:hover { color: var(--gold); }
+		.edu-school { margin: .15rem 0; color: var(--accent); font-size: .8rem; font-weight: 500; }
+		footer { padding: 1.2rem; border-top: 1px solid var(--border); color: var(--gray); background: var(--pale); font: .7rem 'JetBrains Mono', monospace; text-align: center; }
+		@media (max-width: 1024px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+		@media (max-width: 599px) { body { padding: 0; } header { padding: 2rem 1rem; } .header-container { flex-direction: column; gap: 1.5rem; text-align: center; } h1 { font-size: 1.8rem; } .contact-bar { flex-direction: column; align-items: flex-start; padding-left: 1rem; text-align: left; } .body { display: block; } .sidebar, .main { padding: 1.2rem; } .sidebar { border-right: 0; border-bottom: 1px solid var(--border); } .projects-grid { grid-template-columns: 1fr; } }
+		/* Personal identity layer */
+		:root { --navy: #173f3a; --blue: #23756b; --accent: #d56d4b; --pale: #f2eee5; --gold: #e1a83b; --white: #fffdf8; --gray: #6f7770; --border: #d8d6ca; --text: #24302d; }
+		body { background: #e8e3d7; background-image: radial-gradient(#c9c3b4 1px, transparent 1px); background-size: 18px 18px; }
+		.page { border-radius: 14px; box-shadow: 0 18px 45px rgba(31, 48, 43, .16); }
+		header { padding: 3.5rem; background: var(--navy); }
+		header::after { content: ''; position: absolute; right: -70px; bottom: -100px; width: 280px; height: 280px; border: 32px solid rgba(225,168,59,.28); border-radius: 50%; }
+		.header-container { gap: 2.5rem; }
+		.avatar-wrapper { border: 0; border-radius: 12px; box-shadow: 9px 9px 0 var(--accent); }
+		h1 { letter-spacing: 0; }
+		.subtitle { letter-spacing: .08em; }
+		.contact-bar { border-top-color: rgba(255,255,255,.25); }
+		.body { grid-template-columns: 240px 1fr; }
+		.sidebar { background: #e5eee7; border-right: 0; border-left: 6px solid var(--accent); }
+		.sec-title { color: var(--accent); font-family: 'DM Sans', sans-serif; font-style: normal; font-weight: 600; }
+		.tag { background: var(--white); }
+		.tag.accent { background: var(--accent); border-color: var(--accent); }
+		.projects-grid { gap: 1rem; }
+		.proj-item { border-radius: 10px; background: var(--white); border-top: 4px solid var(--gold); transition: transform .2s, box-shadow .2s; }
+		.proj-item:hover { transform: translateY(-4px); box-shadow: 0 10px 18px rgba(31,48,43,.12); }
+		.proj-name::before { background: var(--accent); }
+		.proj-link { color: var(--accent); }
+		footer { background: var(--navy); color: rgba(255,255,255,.75); border: 0; }
+		@media (max-width: 599px) { header { padding: 2.5rem 1rem; } .body { display: block; } .sidebar { border-left: 0; border-top: 6px solid var(--accent); } .avatar-wrapper { box-shadow: 6px 6px 0 var(--accent); } }
+	</style>
+</head>
+<body>
+	<div class="page">
+		<header>
+			<div class="header-container">
+				<div class="avatar-wrapper"><img class="avatar" src="perfil-johan.jpeg" alt="Fotografía de perfil profesional de Johan" width="130" height="130"></div>
+				<div>
+					<h1>Johan Sequeira Ramírez</h1>
+					<p class="subtitle"><span>QA Engineer</span> · Full Stack Developer · <span>Cybersecurity</span></p>
+					<nav class="contact-bar" aria-label="Enlaces de contacto">
+						<a class="contact-item" href="mailto:sequeiraramirezjohan9@gmail.com">sequeiraramirezjohan9@gmail.com</a>
+						<a class="contact-item" href="tel:+50660076522">+506 60076522</a>
+						<a class="contact-item" href="https://github.com/johann-programmer/ISW-521-PORTAFOLIO" target="_blank" rel="noopener">github.com/johann-programmer/ISW-521-PORTAFOLIO</a>
+						<span class="contact-item">Costa Rica</span>
+					</nav>
+				</div>
+			</div>
+		</header>
+		<div class="body">
+			<aside class="sidebar">
+				<section class="section"><div class="sec-title">Competencias</div><ul class="comp-list"><li>Test Automation</li><li>OWASP Top 10</li><li>DevSecOps</li><li>API Security Testing</li><li>CI/CD Security Gates</li><li>OSINT</li></ul></section>
+				<section class="section"><div class="sec-title">Habilidades</div><div class="skill-group"><div class="skill-group-label">Lenguajes</div><div class="tags"><span class="tag accent">Python</span><span class="tag accent">TypeScript</span><span class="tag">SQL</span><span class="tag">HTML/CSS</span></div></div></section>
+				<section class="section"><div class="sec-title">Idiomas</div><div class="lang-item"><div class="lang-item-name">Español</div><div class="lang-level">Nativo</div><div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div></div><div class="lang-item"><div class="lang-item-name">Inglés</div><div class="lang-level">Profesional</div><div class="lang-bar"><div class="lang-bar-fill" style="width:78%"></div></div></div></section>
+			</aside>
+			<main class="main">
+				<section class="section"><div class="sec-title">Perfil Profesional</div><p class="summary-text">Estudiante de <strong class="kw">Ingeniería en Software</strong> con un perfil híbrido enfocado en <strong class="kw">QA Automation</strong>, <strong class="kw">Desarrollo Full Stack</strong> y <strong class="kw">Ciberseguridad</strong>. Experiencia práctica construyendo pipelines de DevSecOps seguros y aplicando metodologías de pruebas ágiles.</p></section>
+				<section class="section"><div class="sec-title">Proyectos Destacados</div><div class="projects-grid">
+					<article class="proj-item"><div><h3 class="proj-name">CI/CD Security Pipeline</h3><div class="proj-stack">GitHub Actions · Semgrep · Trivy</div><p class="proj-desc">Pipeline DevSecOps que escanea código en busca de credenciales expuestas y vulnerabilidades críticas.</p></div><a class="proj-link" href="https://github.com/johann-programmer/ISW-521-PORTAFOLIO" target="_blank" rel="noopener">Ver proyecto ↗</a></article>
+					<article class="proj-item"><div><h3 class="proj-name">OSINT Security Scanner</h3><div class="proj-stack">Python · DNS APIs · SPF/DMARC</div><p class="proj-desc">Analiza pasivamente la infraestructura de dominios para verificar políticas contra suplantación.</p></div><a class="proj-link" href="https://github.com/johann-programmer/ISW-521-PORTAFOLIO" target="_blank" rel="noopener">Ver proyecto ↗</a></article>
+					<article class="proj-item"><div><h3 class="proj-name">Framework Multipropósito QA</h3><div class="proj-stack">TypeScript · Playwright · Appium</div><p class="proj-desc">Ecosistema automatizado de pruebas escalables para entornos Web y API.</p></div><a class="proj-link" href="https://github.com/johann-programmer/ISW-521-PORTAFOLIO" target="_blank" rel="noopener">Ver proyecto ↗</a></article>
+					<article class="proj-item"><div><h3 class="proj-name">Cloud Misconfiguration Scanner</h3><div class="proj-stack">Python · Boto3 · AWS</div><p class="proj-desc">Audita configuraciones en buckets de Amazon S3 y accesos públicos de llaves IAM.</p></div><a class="proj-link" href="https://github.com/johann-programmer/ISW-521-PORTAFOLIO" target="_blank" rel="noopener">Ver proyecto ↗</a></article>
+					<article class="proj-item"><div><h3 class="proj-name">Secure Auth API</h3><div class="proj-stack">Node.js · JWT · OWASP Top 10</div><p class="proj-desc">API de autenticación con controles contra ataques de fuerza bruta.</p></div><a class="proj-link" href="https://github.com/johann-programmer/ISW-521-PORTAFOLIO" target="_blank" rel="noopener">Ver proyecto ↗</a></article>
+					<article class="proj-item"><div><h3 class="proj-name">Performance Pipeline Suite</h3><div class="proj-stack">K6 · Grafana · InfluxDB</div><p class="proj-desc">Suite de pruebas de estrés y carga para identificar cuellos de botella en APIs.</p></div><a class="proj-link" href="https://github.com/johann-programmer/ISW-521-PORTAFOLIO" target="_blank" rel="noopener">Ver proyecto ↗</a></article>
+				</div></section>
+				<section class="section"><div class="sec-title">Educación</div><div class="edu-title">Ingeniería en Software</div><div class="edu-school">Universidad Técnica Nacional de Costa Rica</div><div class="edu-date">2025 – Presente</div></section>
+			</main>
+		</div>
+		<footer>sequeiraramirezjohan9@gmail.com · github.com/johann-programmer/ISW-521-PORTAFOLIO · Costa Rica · 2026</footer>
+	</div>
+</body>
+</html>
