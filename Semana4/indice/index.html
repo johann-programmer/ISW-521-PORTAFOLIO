@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Selectores CSS</title>
+	<style>
+		:root {
+			color-scheme: light;
+			font-family: Arial, sans-serif;
+			background: #f4f7f5;
+			color: #1f2933;
+		}
+
+		body {
+			max-width: 900px;
+			margin: 0 auto;
+			padding: 32px 20px;
+		}
+
+		h1 {
+			color: #176b45;
+		}
+
+		section {
+			margin: 20px 0;
+			padding: 20px;
+			border: 1px solid #cbd5d1;
+			border-radius: 8px;
+			background: #ffffff;
+		}
+
+		h2 {
+			margin-top: 0;
+			font-size: 1.15rem;
+		}
+
+		li.vegetal {
+			color: green;
+			font-weight: bold;
+		}
+
+		nav {
+			display: flex;
+			gap: 18px;
+		}
+
+		nav > a:first-child {
+			color: #176b45;
+			font-weight: bold;
+		}
+
+		input:not([type="submit"]) {
+			display: block;
+			width: min(100%, 280px);
+			box-sizing: border-box;
+			margin-bottom: 10px;
+			padding: 9px;
+			border: 1px solid #9aa9a1;
+			border-radius: 4px;
+		}
+
+		p:nth-child(odd) {
+			color: #176b45;
+			font-weight: bold;
+		}
+	</style>
+</head>
+<body>
+	<h1>Ejercicios de selectores CSS</h1>
+
+	<section>
+		<h2>1. Seleccionar elementos con una clase</h2>
+		<ul>
+			<li class="vegetal">Zanahoria</li>
+			<li>Papa</li>
+			<li class="vegetal">Brócoli</li>
+			<li>Arroz</li>
+		</ul>
+	</section>
+
+	<section>
+		<h2>2. Seleccionar el primer enlace</h2>
+		<nav>
+			<a href="#">Inicio</a>
+			<a href="#">Blog</a>
+			<a href="#">About</a>
+		</nav>
+	</section>
+
+	<section>
+		<h2>3. Excluir un tipo de input</h2>
+		<form>
+			<input type="text" placeholder="Nombre">
+			<input type="email" placeholder="Correo electrónico">
+			<input type="submit" value="Enviar">
+		</form>
+	</section>
+
+	<section>
+		<h2>4. Seleccionar párrafos impares</h2>
+		<div>
+			<p>Primero</p>
+			<p>Segundo</p>
+			<p>Tercero</p>
+		</div>
+	</section>
+</body>
+</html>
